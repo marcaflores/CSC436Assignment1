@@ -1,14 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Required meta tags  -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <!-- Bootstrap  -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Marc Flores Mendoza: KickoffFC, PayCore and more web apps.">
   <script src="data.js"></script>
   <script src="app.js"></script>
 
@@ -18,32 +13,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Preload carousel images so switching slides doesn't wait on a fresh download -->
-  <link rel="preload" as="image" href="projectAssets/PokeFinalHome.png">
-  <link rel="preload" as="image" href="projectAssets/PokeFinalBuilder.png">
-  <link rel="preload" as="image" href="projectAssets/PokeFinalTypes.png">
-  <link rel="preload" as="image" href="projectAssets/PokeFinalAbilities.png">
-  <link rel="preload" as="image" href="projectAssets/PokeFinalRegions.webp">
-  <link rel="preload" as="image" href="projectAssets/paycoreGraphic.webp">
-  <link rel="preload" as="image" href="projectAssets/paycoreManagerDash.webp">
-  <link rel="preload" as="image" href="projectAssets/paycoreEmployeedash.webp">
-  <link rel="preload" as="image" href="projectAssets/delilahIntro.png">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header>
-  <!--Hero-->
   <div class="hero">
     <div class="container hero-simple">
       <h1>Projects</h1>
-      <p>A few things I've built.</p>
+      <p>Web apps I've designed and built, from live sports data to payroll.</p>
     </div>
   </div>
-  <!--navbar-->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main">
     <div class="container">
       <a class="navbar-brand" href="index.html">Home</a>
       <a class="navbar-brand" href="projects.html" aria-current="page">Projects</a>
@@ -58,119 +40,170 @@
 </header>
 
 <main id="main-content">
-  <section class="project-band reveal">
+  <section class="project-band" id="kickofffc" aria-labelledby="kickofffc-title">
     <div class="container project-band-grid">
       <div class="project-media">
-        <div class="carousel" data-carousel>
+        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="KickoffFC screenshots">
           <div class="carousel-viewport">
-          <div class="carousel-track">
-            <img class="carousel-slide" src="projectAssets/PokeFinalHome.png" alt="Pokemon Encyclopedia home screen">
-            <img class="carousel-slide" src="projectAssets/PokeFinalBuilder.png" alt="Pokemon Encyclopedia team builder">
-            <img class="carousel-slide" src="projectAssets/PokeFinalTypes.png" alt="Pokemon Encyclopedia types page">
-            <img class="carousel-slide" src="projectAssets/PokeFinalAbilities.png" alt="Pokemon Encyclopedia abilities page">
-            <img class="carousel-slide" src="projectAssets/PokeFinalRegions.webp" alt="Pokemon Encyclopedia regions page">
-          </div>
-          <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image">&#8249;</button>
-          <button type="button" class="carousel-btn carousel-next" aria-label="Next image">&#8250;</button>
+            <div class="carousel-track">
+              <img class="carousel-slide" src="projectAssets/kickoffExplore.png" alt="KickoffFC Explore page with the Premier League table and this matchday's games" width="1440" height="900">
+              <img class="carousel-slide" src="projectAssets/kickoffBattle.png" alt="KickoffFC Team Battle page with club squads and a 4-3-3 lineup on the pitch" width="1440" height="900" loading="lazy">
+            </div>
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
           <div class="carousel-dots"></div>
         </div>
       </div>
       <div class="project-info">
-        <span class="panel-eyebrow">01 / Web App</span>
-        <h2>Pokemon Encyclopedia</h2>
-        <h3 class="chip-group-label">Languages Used</h3>
-        <div class="chip-list">
-          <span class="chip">HTML</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">CSS</span>
+        <p class="project-kind">Sports data web app</p>
+        <h2 id="kickofffc-title">KickoffFC</h2>
+        <p class="project-description">A soccer app built on three live data sources: football-data.org, API-Football and ESPN. Browse tables, fixtures and squads for Europe's top five leagues, the Champions League, MLS and Liga MX, and open any match for its timeline, lineups and stats.</p>
+        <ul class="project-highlights">
+          <li>Accounts with followed clubs and saved teams, stored in Supabase</li>
+          <li>Team Battle: set two lineups on the pitch and simulate a match</li>
+          <li>Loading, error and retry states for every request</li>
+        </ul>
+        <ul class="chip-list" aria-label="Built with">
+          <li class="chip">React</li>
+          <li class="chip">Vite</li>
+          <li class="chip">Supabase</li>
+          <li class="chip">Netlify Functions</li>
+          <li class="chip">REST APIs</li>
+        </ul>
+        <div class="project-links">
+          <a class="card-link card-link-secondary" href="https://github.com/marcaflores/CSC436Assignment3" target="_blank" rel="noopener noreferrer">View code<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <h3 class="chip-group-label">Frameworks/Tools</h3>
-        <div class="chip-list">
-          <span class="chip">Bootstrap</span>
-          <span class="chip">jQuery</span>
-        </div>
-        <h3 class="chip-group-label">Technologies Learned</h3>
-        <div class="chip-list">
-          <span class="chip">API Integration</span>
-          <span class="chip">JSON</span>
-        </div>
-        <p class="project-description">An interactive Pokédex-style web app for browsing Pokémon, types, and abilities, plus a team builder for assembling and comparing squads. Pulls live data from a Pokémon API and renders it into a searchable, multi-page interface.</p>
-        <a class="card-link" href="https://marcaflores.github.io/PokeFinal/" target="_blank" rel="noopener noreferrer">View project<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="project-band reveal">
+
+  <section class="project-band" id="paycore" aria-labelledby="paycore-title">
     <div class="container project-band-grid">
       <div class="project-media">
-        <div class="carousel" data-carousel>
+        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="PayCore screenshots">
           <div class="carousel-viewport">
-          <div class="carousel-track">
-            <img class="carousel-slide" src="projectAssets/paycoreGraphic.webp" alt="PayCore product graphic">
-            <img class="carousel-slide" src="projectAssets/paycoreManagerDash.webp" alt="PayCore manager dashboard">
-            <img class="carousel-slide" src="projectAssets/paycoreEmployeedash.webp" alt="PayCore employee dashboard">
-          </div>
-          <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image">&#8249;</button>
-          <button type="button" class="carousel-btn carousel-next" aria-label="Next image">&#8250;</button>
+            <div class="carousel-track">
+              <img class="carousel-slide" src="projectAssets/paycoreGraphic.webp" alt="PayCore product graphic" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/paycoreManagerDash.webp" alt="PayCore manager dashboard" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/paycoreEmployeedash.webp" alt="PayCore employee dashboard" loading="lazy">
+            </div>
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
           <div class="carousel-dots"></div>
         </div>
       </div>
       <div class="project-info">
-        <span class="panel-eyebrow">02 / Full-Stack Platform</span>
-        <h2>PayCore</h2>
-        <h3 class="chip-group-label">Languages Used</h3>
-        <div class="chip-list">
-          <span class="chip">Python</span>
-          <span class="chip">JavaScript</span>
+        <p class="project-kind">Full-stack platform</p>
+        <h2 id="paycore-title">PayCore</h2>
+        <p class="project-description">A full-stack payroll and HR platform with separate manager and employee dashboards. Managers handle approvals and oversight, while employees track their own hours and pay. Built with a Django REST backend and a React front end backed by Supabase.</p>
+        <ul class="chip-list" aria-label="Built with">
+          <li class="chip">Python</li>
+          <li class="chip">Django</li>
+          <li class="chip">React</li>
+          <li class="chip">Supabase</li>
+          <li class="chip">shadcn/ui</li>
+          <li class="chip">REST APIs</li>
+        </ul>
+        <div class="project-links">
+          <a class="card-link" href="https://paycorehq.vercel.app" target="_blank" rel="noopener noreferrer">Live site<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="card-link card-link-secondary" href="https://github.com/marcaflores/paycore" target="_blank" rel="noopener noreferrer">View code<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <h3 class="chip-group-label">Frameworks/Tools</h3>
-        <div class="chip-list">
-          <span class="chip">Django</span>
-          <span class="chip">React</span>
-          <span class="chip">Supabase</span>
-          <span class="chip">Shad.cn</span>
-        </div>
-        <h3 class="chip-group-label">Technologies Learned</h3>
-        <div class="chip-list">
-          <span class="chip">RESTful APIs</span>
-          <span class="chip">Database Design</span>
-        </div>
-        <p class="project-description">A full-stack payroll/HR platform with separate manager and employee dashboards — managers handle approvals and oversight while employees track their own hours and pay. Built with a Django REST backend and a React frontend backed by Supabase.</p>
-        <a class="card-link" href="https://paycorehq.vercel.app" target="_blank" rel="noopener noreferrer">View project<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="project-band reveal">
+  <section class="project-band" id="pokemon" aria-labelledby="pokemon-title">
     <div class="container project-band-grid">
       <div class="project-media">
-        <div class="carousel" data-carousel>
+        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Pokémon Encyclopedia screenshots">
           <div class="carousel-viewport">
-          <div class="carousel-track">
-            <img class="carousel-slide" src="projectAssets/delilahIntro.png" alt="Delilah FinanceBot chat interface">
-          </div>
-          <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image">&#8249;</button>
-          <button type="button" class="carousel-btn carousel-next" aria-label="Next image">&#8250;</button>
+            <div class="carousel-track">
+              <img class="carousel-slide" src="projectAssets/PokeFinalHome.png" alt="Pokémon Encyclopedia home screen" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/PokeFinalBuilder.png" alt="Pokémon Encyclopedia team builder" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/PokeFinalTypes.png" alt="Pokémon Encyclopedia types page" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/PokeFinalAbilities.png" alt="Pokémon Encyclopedia abilities page" loading="lazy">
+              <img class="carousel-slide" src="projectAssets/PokeFinalRegions.webp" alt="Pokémon Encyclopedia regions page" loading="lazy">
+            </div>
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
           <div class="carousel-dots"></div>
         </div>
       </div>
       <div class="project-info">
-        <span class="panel-eyebrow">03 / AI Project</span>
-        <h2>Delilah</h2>
-        <h3 class="chip-group-label">Languages Used</h3>
-        <div class="chip-list">
-          <span class="chip">Python</span>
+        <p class="project-kind">Web app</p>
+        <h2 id="pokemon-title">Pokémon Encyclopedia</h2>
+        <p class="project-description">An interactive Pokédex-style web app for browsing Pokémon, types and abilities, plus a team builder for assembling and comparing squads. Pulls live data from a Pokémon API and renders it into a searchable, multi-page interface.</p>
+        <ul class="chip-list" aria-label="Built with">
+          <li class="chip">HTML</li>
+          <li class="chip">CSS</li>
+          <li class="chip">JavaScript</li>
+          <li class="chip">Bootstrap</li>
+          <li class="chip">jQuery</li>
+          <li class="chip">API integration</li>
+        </ul>
+        <div class="project-links">
+          <a class="card-link" href="https://marcaflores.github.io/PokeFinal/" target="_blank" rel="noopener noreferrer">Live site<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <h3 class="chip-group-label">Technologies Learned</h3>
-        <div class="chip-list">
-          <span class="chip">AI Chatbot Development</span>
-        </div>
-        <p class="project-description">An AI-powered finance chatbot that answers personal finance questions and helps users reason through budgeting decisions in a conversational chat interface. Built in Python to explore AI chatbot development end-to-end.</p>
-        <a class="card-link" href="https://github.com/allenz2423/financebot" target="_blank" rel="noopener noreferrer">View project<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
+    </div>
+  </section>
+
+  <section class="project-band" id="delilah" aria-labelledby="delilah-title">
+    <div class="container project-band-grid">
+      <div class="project-media">
+        <div class="carousel" data-carousel aria-label="Delilah screenshot">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <img class="carousel-slide" src="projectAssets/delilahIntro.png" alt="Delilah FinanceBot chat interface" loading="lazy">
+            </div>
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="carousel-dots"></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-kind">AI project</p>
+        <h2 id="delilah-title">Delilah</h2>
+        <p class="project-description">An AI-powered finance chatbot that answers personal finance questions and helps users reason through budgeting decisions in a conversational chat interface. Built in Python to explore AI chatbot development end to end.</p>
+        <ul class="chip-list" aria-label="Built with">
+          <li class="chip">Python</li>
+          <li class="chip">AI chatbot development</li>
+        </ul>
+        <p class="project-note">The source code for this project is private.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="more-work" aria-labelledby="more-title">
+    <div class="container">
+      <h2 id="more-title">More on GitHub</h2>
+      <ul class="more-list">
+        <li class="more-item">
+          <div class="more-text">
+            <h3>SoccerStarsFC API</h3>
+            <p>A REST API for managing a soccer squad: Express 5, TypeScript and Supabase, deployed on Vercel, with validation and JSON errors throughout.</p>
+          </div>
+          <div class="more-links">
+            <a href="https://soccer-stars-fc.vercel.app/api/players?position=FWD&amp;sort=rating&amp;order=desc" target="_blank" rel="noopener noreferrer">Try the API</a>
+            <a href="https://github.com/marcaflores/SoccerStarsFC" target="_blank" rel="noopener noreferrer">Code</a>
+          </div>
+        </li>
+        <li class="more-item">
+          <div class="more-text">
+            <h3>Card Viewer</h3>
+            <p>A browser photo viewer for camera SD cards. It shows Canon raw files instantly, groups shots by day, and lets you favourite and sort them. Nothing is uploaded.</p>
+          </div>
+          <div class="more-links">
+            <span class="more-private">Private repository</span>
+          </div>
+        </li>
+      </ul>
+      <a class="card-link card-link-secondary more-all" href="https://github.com/marcaflores" target="_blank" rel="noopener noreferrer">All my repositories<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </section>
 </main>

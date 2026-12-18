@@ -64,6 +64,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       dots.forEach(function (dot, i) {
         dot.classList.toggle("active", i === index);
+        if (i === index) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
     }
 
@@ -78,6 +83,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     nextBtn.addEventListener("click", function () {
       goTo(index + 1);
+    });
+
+    // Left/Right arrow keys step through the slides while focus is inside the carousel.
+    carousel.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(index - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(index + 1);
+      }
     });
 
     update();

@@ -3,12 +3,8 @@
 <head>
   <!-- Required meta tags  -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <!-- Bootstrap  -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Marc Flores Mendoza, web developer and Computer Science student at CUNY. Projects, skills and experience.">
   <script src="data.js"></script>
   <script src="app.js"></script>
 
@@ -31,9 +27,8 @@
   <div class="hero hero-full">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner reveal">
-      <p class="eyebrow">Web Developer</p>
       <h1>Marc Flores<br>Mendoza</h1>
-      <p class="hero-tagline">Welcome to my portfolio — take a look around.</p>
+      <p class="hero-tagline">Web developer and Computer Science student at CUNY, building full-stack apps from the React front end to the API and database behind it.</p>
       <div class="hero-actions">
         <a class="card-link hero-cta" href="projects.html">View My Projects<svg class="icon-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <div class="social-links">
@@ -51,7 +46,7 @@
     </a>
   </div>
   <!--navbar-->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main">
     <div class="container">
       <a class="navbar-brand" href="index.html" aria-current="page">Home</a>
       <a class="navbar-brand" href="projects.html">Projects</a>
@@ -66,12 +61,13 @@
 </header>
 
 <main id="main-content">
-  <section class="about-section reveal">
+  <section class="about-section">
     <div class="container about-grid">
       <div class="about-content">
-        <span class="panel-eyebrow">01 / Who I Am</span>
         <h2>About Me</h2>
-        <p>Hey, I’m Marc!<br>Thanks for stopping by my portfolio. I’m a 21-year-old developer from New York City currently pursuing my Bachelor’s degree in Computer Science at CUNY. I enjoy building things, solving problems, and exploring how technology can be used to turn ideas into something real.<br>I’m especially interested in software development, web development, and working with data. From building web applications and working with APIs and databases to experimenting with Linux and learning new programming languages, I’m always looking for something new to learn and improve on.<br>Outside of coding, I’m passionate about cars, soccer, fashion, and technology. I’m constantly curious about new ideas and technologies, and I’m always looking for opportunities to grow my skills, take on new challenges, and build projects that I can be proud of.</p>
+        <p class="about-lead">Hey, I’m Marc! Thanks for stopping by. I’m a 21-year-old developer from New York City currently pursuing my Bachelor’s degree in Computer Science at CUNY. I enjoy building things, solving problems, and exploring how technology can be used to turn ideas into something real.</p>
+        <p>I’m especially interested in software development, web development, and working with data. From building web applications and working with APIs and databases to experimenting with Linux and learning new programming languages, I’m always looking for something new to learn and improve on.</p>
+        <p>Outside of coding, I’m passionate about cars, soccer, fashion, and technology. I’m constantly curious about new ideas and technologies, and I’m always looking for opportunities to grow my skills, take on new challenges, and build projects that I can be proud of.</p>
       </div>
       <div class="about-photo">
         <img class="about-headshot" src="projectAssets/MarcHeadshot.jpg" alt="Portrait of Marc Flores Mendoza" width="360" height="450">
@@ -79,25 +75,48 @@
     </div>
   </section>
 
-  <section class="content-band reveal">
+  <section class="work-section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="work-header">
+        <h2 id="work-title">Selected work</h2>
+        <a class="work-all" href="projects.html">All projects</a>
+      </div>
+      <ul class="work-grid">
+        <li class="work-item">
+          <a class="work-link" href="projects.html#kickofffc">
+            <img class="work-thumb" src="projectAssets/kickoffExplore.png" alt="" width="1440" height="900" loading="lazy">
+            <span class="work-title">KickoffFC</span>
+            <span class="work-summary">Live tables, fixtures, squads and match stats for eight soccer competitions.</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <a class="work-link" href="projects.html#paycore">
+            <img class="work-thumb" src="projectAssets/paycoreManagerDash.webp" alt="" loading="lazy">
+            <span class="work-title">PayCore</span>
+            <span class="work-summary">Payroll and HR dashboards for managers and employees.</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content-band">
     <div class="container band-grid">
-      <span class="band-number" aria-hidden="true">02</span>
       <div class="band-content">
-        <span class="panel-eyebrow">02 / Background</span>
         <h2>Education</h2>
-        <p>City University of New York, College of Staten Island<br>
-          Bachelor of Science in Computer Science — Expected Spring 2027<br>
-          Associate of Applied Science in Computer Technology Programming<br>
-          GPA: 3.7</p>
+        <p class="edu-school">City University of New York, College of Staten Island</p>
+        <ul class="edu-list">
+          <li><span class="edu-degree">Bachelor of Science in Computer Science</span> <span class="edu-meta">Expected Spring 2027</span></li>
+          <li><span class="edu-degree">Associate in Applied Science, Computer Technology</span> <span class="edu-meta">Earned · Programming concentration</span></li>
+        </ul>
+        <p class="edu-gpa">GPA: 3.7</p>
       </div>
     </div>
   </section>
 
-  <section class="content-band content-band-alt reveal">
+  <section class="content-band content-band-alt">
     <div class="container band-grid">
-      <span class="band-number" aria-hidden="true">03</span>
       <div class="band-content">
-        <span class="panel-eyebrow">03 / Toolbox</span>
         <h2>Skills</h2>
         <div class="skills-layout">
           <div class="skills-text">
@@ -152,11 +171,9 @@
       </div>
     </div>
   </section>
-  <section class="content-band reveal">
+  <section class="content-band">
     <div class="container band-grid">
-      <span class="band-number" aria-hidden="true">04</span>
       <div class="band-content">
-        <span class="panel-eyebrow">04 / Experience</span>
         <h2>Experience</h2>
         <div class="experience-entry">
           <div class="experience-header">
