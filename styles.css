@@ -958,6 +958,10 @@ html[data-theme="light"] .theme-toggle .icon-sun {
   transition: opacity 200ms var(--ease-out);
 }
 
+.carousel-slide-left {
+  object-position: 30% top;
+}
+
 .carousel-slide.is-active {
   opacity: 1;
 }
