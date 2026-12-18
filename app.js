@@ -126,4 +126,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     update();
   });
+  // Email links: still open the visitor's mail app, and also copy the
+  // address, so people without a mail app set up still get it.
+  var toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  var toastTimer;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 4000);
+  }
+
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      var address = link.getAttribute("href").replace("mailto:", "").split("?")[0];
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(address).then(function () {
+          showToast("Email copied: " + address);
+        }, function () {
+          showToast("Email: " + address);
+        });
+      } else {
+        showToast("Email: " + address);
+      }
+    });
+  });
 });

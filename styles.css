@@ -1238,6 +1238,50 @@ html[data-theme="light"] .theme-toggle .icon-sun {
 }
 
 /* --------------------------------------------------------------------------
+   "Email copied" note
+   -------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--space-3);
+  z-index: 50;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-out), translate 150ms var(--ease-out);
+}
+
+.toast:empty {
+  display: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    translate: 0 8px;
+  }
+
+  .toast.is-visible {
+    translate: 0 0;
+    transition-duration: 250ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Touch: undo hover looks that would latch after a tap
    -------------------------------------------------------------------------- */
 
