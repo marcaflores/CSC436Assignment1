@@ -7,25 +7,45 @@ if (localStorage.getItem("theme") === "light") {
   document.documentElement.setAttribute("data-theme", "light");
 }
 
+// Keeps the browser toolbar color in step with the theme.
+function syncThemeColor() {
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    meta.setAttribute("content", light ? "#f6f7f9" : "#0a0c10");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   var themeToggle = document.getElementById("theme-toggle");
 
   if (themeToggle) {
     var isLight = document.documentElement.getAttribute("data-theme") === "light";
     themeToggle.setAttribute("aria-pressed", String(isLight));
+    syncThemeColor();
 
     themeToggle.addEventListener("click", function () {
       isLight = document.documentElement.getAttribute("data-theme") === "light";
 
+      // Swap every color at once: no transition runs during the switch.
+      var root = document.documentElement;
+      root.classList.add("theme-switching");
+
       if (isLight) {
-        document.documentElement.removeAttribute("data-theme");
+        root.removeAttribute("data-theme");
         localStorage.setItem("theme", "dark");
       } else {
-        document.documentElement.setAttribute("data-theme", "light");
+        root.setAttribute("data-theme", "light");
         localStorage.setItem("theme", "light");
       }
 
       themeToggle.setAttribute("aria-pressed", String(!isLight));
+      syncThemeColor();
+
+      void root.offsetHeight;
+      requestAnimationFrame(function () {
+        root.classList.remove("theme-switching");
+      });
     });
   }
 
@@ -35,14 +55,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var prevBtn = carousel.querySelector(".carousel-prev");
     var nextBtn = carousel.querySelector(".carousel-next");
     var dotsContainer = carousel.querySelector(".carousel-dots");
+    var controls = carousel.querySelector(".carousel-controls");
     var index = 0;
 
     if (slides.length <= 1) {
       if (slides[0]) {
         slides[0].classList.add("is-active");
       }
-      prevBtn.hidden = true;
-      nextBtn.hidden = true;
+      if (controls) {
+        controls.hidden = true;
+      }
       return;
     }
 
@@ -50,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var dot = document.createElement("button");
       dot.type = "button";
       dot.className = "carousel-dot";
-      dot.setAttribute("aria-label", "Go to image " + (i + 1));
+      dot.setAttribute("aria-label", "Show screenshot " + (i + 1) + " of " + slides.length);
       dot.addEventListener("click", function () {
         goTo(i);
       });
@@ -61,6 +83,12 @@ document.addEventListener("DOMContentLoaded", function () {
     function update() {
       slides.forEach(function (slide, i) {
         slide.classList.toggle("is-active", i === index);
+        // Hidden slides stay out of the screen-reader reading order.
+        if (i === index) {
+          slide.removeAttribute("aria-hidden");
+        } else {
+          slide.setAttribute("aria-hidden", "true");
+        }
       });
       dots.forEach(function (dot, i) {
         dot.classList.toggle("active", i === index);
@@ -98,28 +126,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
     update();
   });
-
-  var revealTargets = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window && revealTargets.length) {
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    revealTargets.forEach(function (target) {
-      revealObserver.observe(target);
-    });
-  } else {
-    revealTargets.forEach(function (target) {
-      target.classList.add("is-visible");
-    });
-  }
 });
